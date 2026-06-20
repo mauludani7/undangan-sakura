@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" width="200" height="40">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:0" />
+      <stop offset="20%" style="stop-color:#D4AF37;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#F9E272;stop-opacity:1" />
+      <stop offset="80%" style="stop-color:#D4AF37;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4AF37;stop-opacity:0" />
+    </linearGradient>
+    <radialGradient id="petalGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFF0F5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFB7C5;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+
+  <!-- Ornamental Gold Line -->
+  <path d="M 10,20 L 85,20 M 115,20 L 190,20" stroke="url(#goldGrad)" stroke-width="1" stroke-linecap="round" fill="none"/>
+  
+  <!-- Central Sakura Blossom -->
+  <g transform="translate(100, 20) scale(0.6)">
+    <!-- Petals -->
+    <path d="M 0,-15 C 4,-25 12,-25 15,-15 C 18,-5 4,0 0,0 C -4,0 -18,-5 -15,-15 C -12,-25 -4,-25 0,-15 Z" fill="url(#petalGrad)" transform="rotate(0)"/>
+    <path d="M 0,-15 C 4,-25 12,-25 15,-15 C 18,-5 4,0 0,0 C -4,0 -18,-5 -15,-15 C -12,-25 -4,-25 0,-15 Z" fill="url(#petalGrad)" transform="rotate(72)"/>
+    <path d="M 0,-15 C 4,-25 12,-25 15,-15 C 18,-5 4,0 0,0 C -4,0 -18,-5 -15,-15 C -12,-25 -4,-25 0,-15 Z" fill="url(#petalGrad)" transform="rotate(144)"/>
+    <path d="M 0,-15 C 4,-25 12,-25 15,-15 C 18,-5 4,0 0,0 C -4,0 -18,-5 -15,-15 C -12,-25 -4,-25 0,-15 Z" fill="url(#petalGrad)" transform="rotate(216)"/>
+    <path d="M 0,-15 C 4,-25 12,-25 15,-15 C 18,-5 4,0 0,0 C -4,0 -18,-5 -15,-15 C -12,-25 -4,-25 0,-15 Z" fill="url(#petalGrad)" transform="rotate(288)"/>
+    <!-- Center Dot -->
+    <circle cx="0" cy="0" r="2.5" fill="#D4AF37"/>
+  </g>
+
+  <!-- Subtle Side Accents -->
+  <circle cx="75" cy="20" r="0.8" fill="#F9E272" opacity="0.6"/>
+  <circle cx="125" cy="20" r="0.8" fill="#F9E272" opacity="0.6"/>
+  
+  <!-- Falling Petal Accents -->
+  <path d="M 40,15 Q 43,12 45,15 C 47,18 43,20 40,17 Z" fill="url(#petalGrad)" transform="rotate(-15, 42, 15) scale(0.4)"/>
+  <path d="M 160,25 Q 163,22 165,25 C 167,28 163,30 160,27 Z" fill="url(#petalGrad)" transform="rotate(20, 162, 25) scale(0.3)"/>
+</svg>

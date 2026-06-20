@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#F9E272;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C5A028;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="petalGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" style="stop-color:#FFF0F5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFB7C5;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+
+  <!-- Corner Frame Accent Lines (Gold) -->
+  <path d="M 10,10 L 150,10 M 10,10 L 10,150" stroke="url(#goldGradient)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 25,25 L 100,25 M 25,25 L 25,100" stroke="url(#goldGradient)" stroke-width="1.5" fill="none" stroke-opacity="0.6" stroke-linecap="round"/>
+
+  <!-- Cherry Blossom Branch (Elegant dark brown/charcoal) -->
+  <path d="M 5,5 Q 60,30 120,20 Q 180,10 220,60 M 5,5 Q 30,80 20,140 Q 10,200 60,250" 
+        stroke="#4A3728" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Sakura Blossoms -->
+  <!-- Flower 1: Top Left -->
+  <g transform="translate(45, 35) scale(0.8)">
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(0)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(72)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(144)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(216)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="4" fill="url(#goldGradient)"/>
+  </g>
+
+  <!-- Flower 2: Upper Branch -->
+  <g transform="translate(130, 25) scale(0.6)">
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(15)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(87)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(159)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(231)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(303)"/>
+    <circle cx="0" cy="0" r="4" fill="url(#goldGradient)"/>
+  </g>
+
+  <!-- Flower 3: Left Branch -->
+  <g transform="translate(30, 150) scale(0.7) rotate(-20)">
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(40)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(112)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(184)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(256)"/>
+    <path d="M 0,-20 C 5,-35 15,-35 20,-20 C 25,-5 5,0 0,0 C -5,0 -25,-5 -20,-20 C -15,-35 -5,-35 0,-20 Z" fill="url(#petalGradient)" transform="rotate(328)"/>
+    <circle cx="0" cy="0" r="4" fill="url(#goldGradient)"/>
+  </g>
+
+  <!-- Falling Petals -->
+  <path d="M 200,80 Q 210,95 205,110 C 200,125 190,115 195,100 Z" fill="url(#petalGradient)" transform="rotate(45, 200, 100) scale(0.4)"/>
+  <path d="M 80,220 Q 90,235 85,250 C 80,265 70,255 75,240 Z" fill="url(#petalGradient)" transform="rotate(-30, 80, 240) scale(0.5)"/>
+  <path d="M 240,40 Q 250,55 245,70 C 240,85 230,75 235,60 Z" fill="url(#petalGradient)" transform="rotate(10, 240, 60) scale(0.3)"/>
+
+  <!-- Gold Sparkles/Dots -->
+  <circle cx="180" cy="40" r="1.5" fill="url(#goldGradient)"/>
+  <circle cx="60" cy="210" r="1" fill="url(#goldGradient)"/>
+  <circle cx="100" cy="100" r="2" fill="url(#goldGradient)" opacity="0.6"/>
+  <circle cx="20" cy="180" r="1.2" fill="url(#goldGradient)"/>
+</svg>

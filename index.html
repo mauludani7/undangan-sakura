@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan: Rizky & Eka</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sakura: {
+              50: '#fff5f7',
+              100: '#ffe6eb',
+              300: '#ffb3c5',
+              DEFAULT: '#FF69B4',
+              600: '#e04d96',
+              800: '#9e2b62',
+            },
+            darkpink: '#1A0015',
+            gold: '#D4AF37',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- GLightbox CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1A0015;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF69B4;
+      border-radius: 3px;
+    }
+    .glass {
+      background: rgba(26, 0, 21, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 105, 180, 0.2);
+    }
+    .sakura-glow {
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    }
+    .gold-glow {
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+    /* Cinematic Opening Styles */
+    .petal {
+      position: fixed;
+      top: -60px;
+      z-index: 55;
+      pointer-events: none;
+      background: #FF69B4;
+      border-radius: 100% 0 100% 100%;
+      transform-origin: center;
+      animation: petal-fall linear infinite;
+    }
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1A0015;
+      overflow: hidden;
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .bloom-sakura {
+      transform: scale(0);
+      opacity: 0;
+      filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.8));
+    }
+    .sakura-glow-pulse {
+      animation: pink-glow-pulse 2s infinite ease-in-out;
+    }
+    @keyframes pink-glow-pulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.6));
+      }
+      50% {
+        filter: drop-shadow(0 0 25px rgba(255, 105, 180, 1));
+      }
+    }
+    @keyframes petal-fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="bg-darkpink text-white font-sans overflow-x-hidden relative">
+
+  <!-- Cinematic Opening HTML Structure -->
+  <!-- 1. Intro Petals Container -->
+  <div id="intro-petals-container" class="fixed inset-0 pointer-events-none z-55"></div>
+
+  <!-- 2. Loading Screen (id="loading-screen") -->
+  <div id="loading-screen" class="fixed inset-0 w-full h-full bg-darkpink z-50 flex flex-col items-center justify-center p-6 text-center select-none">
+    <img src="assets/sakura-corner.png" class="absolute w-20 h-20 md:w-24 md:h-24 opacity-50 top-4 left-4">
+    <img src="assets/sakura-corner.png" class="absolute w-20 h-20 md:w-24 md:h-24 opacity-50 top-4 right-4" style="transform:scaleX(-1)">
+    <img src="assets/sakura-corner.png" class="absolute w-20 h-20 md:w-24 md:h-24 opacity-50 bottom-4 left-4" style="transform:scaleY(-1)">
+    <img src="assets/sakura-corner.png" class="absolute w-20 h-20 md:w-24 md:h-24 opacity-50 bottom-4 right-4" style="transform:scale(-1,-1)">
+    <div class="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1522441815192-d9f04eb0615c?q=80&w=1200');"></div>
+    <div class="relative z-10 max-w-md w-full flex flex-col items-center">
+      <!-- Sakura Flower SVG -->
+      <img src="assets/sakura-branch-photo.png" class="w-32 h-32 md:w-40 md:h-40 object-cover rounded-full mb-6" style="box-shadow:0 0 40px rgba(255,105,180,0.4)">
+      <p class="text-gold tracking-[0.2em] uppercase text-sm mb-2">The Wedding of</p>
+      <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4 text-white">Rizky & Eka</h1>
+      <p class="text-gray-300 text-sm mb-8 px-4 leading-relaxed">Kepada Bapak/Ibu/Saudara/i kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+      <button id="btnOpen" class="px-8 py-3 bg-sakura text-white font-semibold rounded-full tracking-wider hover:bg-sakura-600 transition-all duration-300 sakura-glow transform hover:scale-105 active:scale-95 flex items-center gap-2">
+        <i class="fas fa-envelope-open"></i> Buka Undangan
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. Intro Scenes Container -->
+  <div id="intro">
+    <div id="scene-1" class="scene">
+      <h2 class="font-serif text-3xl md:text-5xl text-gold mb-4 text-center">Menyambut Hari Bahagia</h2>
+      <p class="text-gray-300 tracking-widest uppercase text-xs">Kisah cinta yang tulus dan abadi</p>
+    </div>
+    <div id="scene-2" class="scene">
+      <!-- Sakura bloom SVG -->
+      <svg class="bloom-sakura w-48 h-48 text-sakura" viewBox="0 0 100 100" fill="currentColor">
+        <path d="M50 15 C45 35 15 40 15 50 C15 60 45 65 50 85 C55 65 85 60 85 50 C85 40 55 35 50 15 Z" />
+        <path d="M50 25 C47 38 25 42 25 50 C25 58 47 62 50 75 C53 62 75 58 75 50 C75 42 53 38 50 25 Z" opacity="0.6" fill="#FFF"/>
+        <circle cx="50" cy="50" r="6" fill="#D4AF37" />
+      </svg>
+    </div>
+    <div id="scene-3" class="scene">
+      <!-- Floating light particles placeholder, styled with CSS/Tailwind -->
+      <div class="relative w-full h-full flex items-center justify-center">
+        <div class="absolute w-2 h-2 bg-gold rounded-full animate-ping opacity-75"></div>
+        <h2 class="font-serif text-2xl md:text-4xl text-white italic text-center">"Dua insan menjadi satu di bawah restu semesta"</h2>
+      </div>
+    </div>
+    <div id="scene-4" class="scene">
+      <div class="text-center">
+        <p class="text-gold tracking-[0.3em] uppercase text-xs md:text-sm font-semibold mb-4">Pernikahan Dari</p>
+        <h2 id="typewriter-names" class="font-serif text-4xl md:text-6xl font-bold mb-4 text-white min-h-[1.5em]"></h2>
+      </div>
+    </div>
+    <div id="scene-5" class="scene">
+      <h2 class="font-serif text-3xl md:text-5xl text-gold text-center animate-pulse">Selamat Datang di Hari Bahagia Kami</h2>
+    </div>
+  </div>
+
+  <!-- Background Canvas for Sakura Particles -->
+  <canvas id="sakuraCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-10"></canvas>
+
+  <!-- Audio Player Elements -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicToggle" class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-sakura hover:bg-sakura-600 text-white rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 sakura-glow hidden">
+    <i id="musicIcon" class="fas fa-music"></i>
+  </button>
+
+  <!-- 1. Landing Screen -->
+  <!-- Removed old landing screen as it's replaced by loading-screen -->
+
+  <!-- Main Content Wrapper (Hidden initially for clean animations setup) -->
+  <div id="mainContent" class="opacity-0">
+
+    <!-- 2. Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center py-20 px-6 overflow-hidden">
+      <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://images.unsplash.com/photo-1522441815192-d9f04eb0615c?q=80&w=1600');"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-darkpink via-transparent to-darkpink"></div>
+      <div class="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none"><img src="assets/sakura-monogram.png" class="w-80 h-80 md:w-96 md:h-96"></div>
+      <div class="relative z-20 w-full max-w-4xl text-center">
+        <div class="glass p-8 md:p-16 rounded-3xl mx-auto max-w-2xl transform transition duration-500 hover:scale-[1.01]">
+          <p class="text-gold tracking-[0.3em] uppercase text-xs md:text-sm font-semibold mb-4">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan</p>
+          <div class="w-16 h-[2px] bg-sakura mx-auto mb-8"></div>
+          <h2 class="font-serif text-5xl md:text-7xl font-bold mb-4 text-white drop-shadow">Rizky & Eka</h2>
+          <p class="text-sakura font-serif italic text-lg md:text-xl mb-8">Sabtu, 25 Desember 2026</p>
+          
+          <!-- 11. Countdown Component -->
+          <div class="grid grid-cols-4 gap-2 md:gap-4 max-w-md mx-auto">
+            <div class="glass bg-opacity-70 p-3 rounded-xl flex flex-col items-center">
+              <span id="days" class="text-2xl md:text-3xl font-bold text-gold">00</span>
+              <span class="text-[10px] md:text-xs uppercase tracking-wider text-gray-400">Hari</span>
+            </div>
+            <div class="glass bg-opacity-70 p-3 rounded-xl flex flex-col items-center">
+              <span id="hours" class="text-2xl md:text-3xl font-bold text-gold">00</span>
+              <span class="text-[10px] md:text-xs uppercase tracking-wider text-gray-400">Jam</span>
+            </div>
+            <div class="glass bg-opacity-70 p-3 rounded-xl flex flex-col items-center">
+              <span id="minutes" class="text-2xl md:text-3xl font-bold text-gold">00</span>
+              <span class="text-[10px] md:text-xs uppercase tracking-wider text-gray-400">Menit</span>
+            </div>
+            <div class="glass bg-opacity-70 p-3 rounded-xl flex flex-col items-center">
+              <span id="seconds" class="text-2xl md:text-3xl font-bold text-gold">00</span>
+              <span class="text-[10px] md:text-xs uppercase tracking-wider text-gray-400">Detik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-center text-xs tracking-widest text-gray-400 animate-bounce">
+        SCROLL DOWN<br><i class="fas fa-chevron-down mt-2 text-sakura"></i>
+      </div>
+    </header>
+
+    <div class="flex justify-center py-4"><img src="assets/sakura-divider.png" class="w-40 h-10 md:w-56 md:h-14 opacity-50"></div>
+
+    <!-- 3. Ayat Section -->
+    <section class="py-20 px-6 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto text-center relative z-20">
+        <div class="w-12 h-12 text-sakura mx-auto mb-6 flex items-center justify-center">
+          <i class="fas fa-heart text-2xl"></i>
+        </div>
+        <p class="font-serif italic text-lg md:text-2xl text-gray-200 leading-relaxed mb-6 max-w-3xl mx-auto">
+          "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir."
+        </p>
+        <p class="text-gold font-semibold uppercase tracking-widest text-sm">- Q.S. Ar-Rum: 21 -</p>
+      </div>
+    </section>
+
+    <div class="flex justify-center py-4"><img src="assets/sakura-divider.png" class="w-40 h-10 md:w-56 md:h-14 opacity-50"></div>
+
+    <!-- 4. Profile Section -->
+    <section class="py-20 px-6 relative overflow-hidden bg-gradient-to-b from-darkpink to-[#25021e]">
+      <div class="max-w-6xl mx-auto relative z-20">
+        <div class="text-center mb-16">
+          <h2 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Mempelai Wanita & Pria</h2>
+          <p class="text-sakura uppercase tracking-widest text-xs font-semibold">Kami yang berbahagia</p>
+          <div class="w-24 h-[1px] bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+          <!-- Groom Card -->
+          <div class="glass rounded-3xl p-8 text-center flex flex-col items-center transform transition duration-500 hover:scale-[1.02]">
+            <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-sakura mb-6 shadow-xl relative">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400" alt="Rizky" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-gold mb-1">Rizky Aditya, S.T.</h3>
+            <p class="text-sm text-gray-300 italic mb-4">Putra pertama dari Bp. H. Ahmad & Ibu Hj. Siti</p>
+            <div class="flex gap-4">
+              <a href="#" class="text-sakura hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+              <a href="#" class="text-sakura hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+            </div>
+          </div>
+
+          <!-- Bride Card -->
+          <div class="glass rounded-3xl p-8 text-center flex flex-col items-center transform transition duration-500 hover:scale-[1.02]">
+            <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-sakura mb-6 shadow-xl relative">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400" alt="Eka" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-gold mb-1">Eka Rahmawati, S.Kom.</h3>
+            <p class="text-sm text-gray-300 italic mb-4">Putri kedua dari Bp. Joko & Ibu Lestari</p>
+            <div class="flex gap-4">
+              <a href="#" class="text-sakura hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+              <a href="#" class="text-sakura hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex justify-center py-4"><img src="assets/sakura-divider.png" class="w-40 h-10 md:w-56 md:h-14 opacity-50"></div>
+
+    <!-- 5. Story Section -->
+    <section class="py-20 px-6 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto relative z-20">
+        <div class="text-center mb-16">
+          <h2 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Kisah Cinta Kami</h2>
+          <p class="text-sakura uppercase tracking-widest text-xs font-semibold">Perjalanan menuju kebahagiaan</p>
+          <div class="w-24 h-[1px] bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="relative border-l-2 border-sakura border-opacity-40 ml-4 md:ml-32 py-4">
+          <!-- Story 1 -->
+          <div class="mb-12 relative pl-8 md:pl-12">
+            <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-sakura rounded-full border-4 border-darkpink"></div>
+            <div class="absolute -left-32 top-0 w-24 hidden md:block text-right">
+              <span class="font-serif text-xl font-bold text-gold">2018</span>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+              <span class="font-serif text-lg font-bold text-gold md:hidden block mb-2">2018 - Awal Pertemuan</span>
+              <h4 class="font-serif text-lg font-semibold text-white mb-2 hidden md:block">Awal Pertemuan</h4>
+              <p class="text-sm text-gray-300 leading-relaxed">Pertama kali kami dipertemukan di sebuah perpustakaan kampus. Obrolan singkat mengenai buku favorit menjadi awal mula dari segalanya.</p>
+            </div>
+          </div>
+
+          <!-- Story 2 -->
+          <div class="mb-12 relative pl-8 md:pl-12">
+            <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-sakura rounded-full border-4 border-darkpink"></div>
+            <div class="absolute -left-32 top-0 w-24 hidden md:block text-right">
+              <span class="font-serif text-xl font-bold text-gold">2022</span>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+              <span class="font-serif text-lg font-bold text-gold md:hidden block mb-2">2022 - Menjalin Kasih</span>
+              <h4 class="font-serif text-lg font-semibold text-white mb-2 hidden md:block">Menjalin Kasih</h4>
+              <p class="text-sm text-gray-300 leading-relaxed">Setelah bertahun-tahun berteman dekat, kami memutuskan untuk melangkah ke hubungan yang lebih serius dan saling berkomitmen.</p>
+            </div>
+          </div>
+
+          <!-- Story 3 -->
+          <div class="relative pl-8 md:pl-12">
+            <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-sakura rounded-full border-4 border-darkpink"></div>
+            <div class="absolute -left-32 top-0 w-24 hidden md:block text-right">
+              <span class="font-serif text-xl font-bold text-gold">2026</span>
+            </div>
+            <div class="glass p-6 rounded-2xl">
+              <span class="font-serif text-lg font-bold text-gold md:hidden block mb-2">2026 - Lamaran & Menikah</span>
+              <h4 class="font-serif text-lg font-semibold text-white mb-2 hidden md:block">Lamaran & Menikah</h4>
+              <p class="text-sm text-gray-300 leading-relaxed">Di pertengahan tahun kami mengadakan prosesi lamaran keluarga, dan kini kami siap mengikrarkan janji suci pernikahan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex justify-center py-4"><img src="assets/sakura-divider.png" class="w-40 h-10 md:w-56 md:h-14 opacity-50"></div>
+
+    <!-- 6. Event Section -->
+    <section class="py-20 px-6 relative overflow-hidden bg-gradient-to-b from-[#25021e] to-darkpink">
+      <div class="max-w-5xl mx-auto relative z-20">
+        <div class="text-center mb-16">
+          <h2 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Acara Pernikahan</h2>
+          <p class="text-sakura uppercase tracking-widest text-xs font-semibold">Waktu dan lokasi pelaksanaan</p>
+          <div class="w-24 h-[1px] bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <!-- Akad Nikah -->
+          <div class="glass p-8 rounded-3xl text-center transform transition duration-500 hover:scale-[1.02] flex flex-col justify-between">
+            <div>
+              <div class="w-16 h-16 bg-sakura bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-ring text-sakura text-2xl"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-gold mb-2">Akad Nikah</h3>
+              <p class="text-sm text-gray-300 mb-6">Pukul 09.00 - 11.00 WIB</p>
+              <div class="w-12 h-[1px] bg-sakura mx-auto mb-6"></div>
+              <p class="text-sm text-gray-200 mb-2 font-semibold">Masjid Raya Sakura Agung</p>
+              <p class="text-xs text-gray-400 mb-6">Jl. Cherry Blossom No. 88, Kebayoran, Jakarta</p>
+            </div>
+            <a href="https://maps.google.com" target="_blank" class="inline-block px-6 py-2.5 bg-sakura hover:bg-sakura-600 text-white text-xs font-semibold rounded-full transition duration-300 tracking-wider w-fit mx-auto shadow-md">
+              <i class="fas fa-map-marker-alt mr-2"></i> LIHAT LOKASI
+            </a>
+          </div>
+
+          <!-- Resepsi -->
+          <div class="glass p-8 rounded-3xl text-center transform transition duration-500 hover:scale-[1.02] flex flex-col justify-between">
+            <div>
+              <div class="w-16 h-16 bg-sakura bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-wine-glass text-sakura text-2xl"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-gold mb-2">Resepsi</h3>
+              <p class="text-sm text-gray-300 mb-6">Pukul 12.00 - 15.00 WIB</p>
+              <div class="w-12 h-[1px] bg-sakura mx-auto mb-6"></div>
+              <p class="text-sm text-gray-200 mb-2 font-semibold">Sakura Grand Ballroom</p>
+              <p class="text-xs text-gray-400 mb-6">Hotel Sakura Palace Lt. 5, Jakarta</p>
+            </div>
+            <a href="https://maps.google.com" target="_blank" class="inline-block px-6 py-2.5 bg-sakura hover:bg-sakura-600 text-white text-xs font-semibold rounded-full transition duration-300 tracking-wider w-fit mx-auto shadow-md">
+              <i class="fas fa-map-marker-alt mr-2"></i> LIHAT LOKASI
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex justify-center py-4"><img src="assets/sakura-divider.png" class="w-40 h-10 md:w-56 md:h-14 opacity-50"></div>
+
+    <!-- 7. Gallery Section -->
+    <section class="py-20 px-6 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto relative z-20">
+        <div class="text-center mb-16">
+          <h2 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Galeri Foto</h2>
+          <p class="text-sakura uppercase tracking-widest text-xs font-semibold">Kenangan indah kami</p>
+          <div class="w-24 h-[1px] bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          <!-- Gallery Items -->
+          <a href="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800" class="glightbox group overflow-hidden rounded-2xl aspect-[4/5] block relative shadow-lg">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=400" alt="Gallery 1" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-black bg-opacity-35 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <i class="fas fa-search-plus text-white text-2xl"></i>
+            </div>
+          </a>
+          <a href="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800" class="glightbox group overflow-hidden rounded-2xl aspect-[4/5] block relative shadow-lg">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=400" alt="Gallery 2" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-black bg-opacity-35 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <i class="fas fa-search-plus text-white text-2xl"></i>
+            </div>
+          </a>
+          <a href="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=800" class="glightbox group overflow-hidden rounded-2xl aspect-[4/5] block relative shadow-lg">
+            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=400" alt="Gallery 3" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-black bg-opacity-35 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <i class="fas fa-search-plus text-white text-2xl"></i>
+            </div>
+          </a>
+          <a href="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800" class="glightbox group overflow-hidden rounded-2xl aspect-[4/5] block relative shadow-lg">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=400" alt="Gallery 4" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-black bg-opacity-35 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <i class="fas fa-search-plus text-white text-2xl"></i>
+            </div>
+          </a>
+          <a href="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800" class="glightbox group overflow-hidden rounded-2xl aspect-[4/5] block relative shadow-lg">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=400" alt="Gallery 5" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-black bg-opacity-35 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <i class="fas fa-search-plus text-white text-2xl"></i>
+            </div>
+          </a>
+          <a href="https://images.unsplash.com/photo-1519225495810-7512c696505a?q=80&w=800" class="glightbox group overflow-hidden rounded-2xl aspect-[4/5] block relative shadow-lg">
+            <img src="https://images.unsplash.com/photo-1519225495810-7512c696505a?q=80&w=400" alt="Gallery 6" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-black bg-opacity-35 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <i class="fas fa-search-plus text-white text-2xl"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex justify-center py-4"><img src="assets/sakura-divider.png" class="w-40 h-10 md:w-56 md:h-14 opacity-50"></div>
+
+    <!-- 8. RSVP Section -->
+    <section class="py-20 px-6 relative overflow-hidden bg-gradient-to-b from-darkpink to-[#25021e]">
+      <div class="max-w-4xl mx-auto relative z-20">
+        <div class="text-center mb-16">
+          <h2 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Konfirmasi Kehadiran</h2>
+          <p class="text-sakura uppercase tracking-widest text-xs font-semibold">RSVP Online</p>
+          <div class="w-24 h-[1px] bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="glass p-8 md:p-12 rounded-3xl max-w-2xl mx-auto shadow-2xl">
+          <form id="rsvpForm" class="space-y-6">
+            <div>
+              <label for="rsvpName" class="block text-sm font-semibold mb-2 text-gray-300">Nama Lengkap</label>
+              <input type="text" id="rsvpName" required class="w-full px-4 py-3 rounded-xl bg-darkpink bg-opacity-50 border border-sakura border-opacity-30 focus:border-sakura focus:outline-none text-white transition placeholder-gray-500" placeholder="Contoh: Budi Santoso">
+            </div>
+            <div>
+              <label for="rsvpEmail" class="block text-sm font-semibold mb-2 text-gray-300">Alamat Email</label>
+              <input type="email" id="rsvpEmail" required class="w-full px-4 py-3 rounded-xl bg-darkpink bg-opacity-50 border border-sakura border-opacity-30 focus:border-sakura focus:outline-none text-white transition placeholder-gray-500" placeholder="budi@example.com">
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label for="rsvpStatus" class="block text-sm font-semibold mb-2 text-gray-300">Status Kehadiran</label>
+                <select id="rsvpStatus" required class="w-full px-4 py-3 rounded-xl bg-[#25021e] border border-sakura border-opacity-30 focus:border-sakura focus:outline-none text-white transition">
+                  <option value="" disabled selected>Pilih Kehadiran</option>
+                  <option value="Hadir">Hadir</option>
+                  <option value="Tidak Hadir">Tidak Hadir</option>
+                </select>
+              </div>
+              <div>
+                <label for="rsvpGuests" class="block text-sm font-semibold mb-2 text-gray-300">Jumlah Tamu</label>
+                <select id="rsvpGuests" required class="w-full px-4 py-3 rounded-xl bg-[#25021e] border border-sakura border-opacity-30 focus:border-sakura focus:outline-none text-white transition">
+                  <option value="1">1 Orang</option>
+                  <option value="2">2 Orang</option>
+                  <option value="3">3 Orang</option>
+                  <option value="4">4 Orang</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="rsvpMessage" class="block text-sm font-semibold mb-2 text-gray-300">Pesan / Doa Restu</label>
+              <textarea id="rsvpMessage" rows="4" required class="w-full px-4 py-3 rounded-xl bg-darkpink bg-opacity-50 border border-sakura border-opacity-30 focus:border-sakura focus:outline-none text-white transition placeholder-gray-500" placeholder="Tuliskan ucapan dan doa terbaik Anda..."></textarea>
+            </div>
+            <button type="submit" class="w-full py-3.5 bg-sakura hover:bg-sakura-600 text-white font-semibold rounded-xl transition duration-300 tracking-wider shadow-md sakura-glow">
+              KIRIM KONFIRMASI
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex justify-center py-4"><img src="assets/sakura-divider.png" class="w-40 h-10 md:w-56 md:h-14 opacity-50"></div>
+
+    <!-- 9. Gift Section -->
+    <section class="py-20 px-6 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto relative z-20">
+        <div class="text-center mb-16">
+          <h2 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Kado Digital</h2>
+          <p class="text-sakura uppercase tracking-widest text-xs font-semibold">Tanda kasih untuk kedua mempelai</p>
+          <div class="w-24 h-[1px] bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+          <!-- Bank 1 -->
+          <div class="glass p-8 rounded-3xl text-center transform transition duration-500 hover:scale-[1.02] flex flex-col items-center">
+            <div class="text-2xl font-bold text-sakura mb-4">BANK BCA</div>
+            <div class="text-sm text-gray-300 mb-2">Nomor Rekening:</div>
+            <div class="font-mono text-xl font-bold text-gold tracking-wider mb-4" id="accNum1">1234567890</div>
+            <div class="text-xs text-gray-400 mb-6">a.n. Rizky Aditya</div>
+            <button onclick="copyToClipboard('accNum1')" class="px-6 py-2 bg-sakura hover:bg-sakura-600 text-white text-xs font-semibold rounded-full transition duration-300 tracking-wider shadow-md">
+              <i class="fas fa-copy mr-2"></i> SALIN NO. REK
+            </button>
+          </div>
+
+          <!-- Bank 2 -->
+          <div class="glass p-8 rounded-3xl text-center transform transition duration-500 hover:scale-[1.02] flex flex-col items-center">
+            <div class="text-2xl font-bold text-sakura mb-4">BANK MANDIRI</div>
+            <div class="text-sm text-gray-300 mb-2">Nomor Rekening:</div>
+            <div class="font-mono text-xl font-bold text-gold tracking-wider mb-4" id="accNum2">9876543210</div>
+            <div class="text-xs text-gray-400 mb-6">a.n. Eka Rahmawati</div>
+            <button onclick="copyToClipboard('accNum2')" class="px-6 py-2 bg-sakura hover:bg-sakura-600 text-white text-xs font-semibold rounded-full transition duration-300 tracking-wider shadow-md">
+              <i class="fas fa-copy mr-2"></i> SALIN NO. REK
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex justify-center py-4"><img src="assets/sakura-divider.png" class="w-40 h-10 md:w-56 md:h-14 opacity-50"></div>
+
+    <!-- 10. Wishes Section -->
+    <section class="py-20 px-6 relative overflow-hidden bg-gradient-to-b from-[#25021e] to-darkpink">
+      <div class="max-w-4xl mx-auto relative z-20">
+        <div class="text-center mb-16">
+          <h2 class="font-serif text-3xl md:text-5xl font-bold mb-4 text-white">Buku Tamu</h2>
+          <p class="text-sakura uppercase tracking-widest text-xs font-semibold">Ucapan & Doa Restu Para Tamu</p>
+          <div class="w-24 h-[1px] bg-gold mx-auto mt-4"></div>
+        </div>
+
+        <!-- Wishes List Container -->
+        <div class="max-w-2xl mx-auto glass rounded-3xl p-6 md:p-8 space-y-6 max-h-[500px] overflow-y-auto" id="wishesContainer">
+          <!-- Sample Wish 1 -->
+          <div class="border-b border-sakura border-opacity-20 pb-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-gold">Andi & Susi</span>
+              <span class="text-[10px] bg-sakura bg-opacity-20 text-sakura px-2.5 py-0.5 rounded-full"><i class="fas fa-check-circle mr-1"></i>Hadir</span>
+            </div>
+            <p class="text-sm text-gray-300">Selamat menempuh hidup baru ya Rizky & Eka! Semoga samawa selalu dan cepat diberikan momongan. Aamiin.</p>
+          </div>
+          <!-- Sample Wish 2 -->
+          <div class="border-b border-sakura border-opacity-20 pb-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-gold">Siti Rahma</span>
+              <span class="text-[10px] bg-sakura bg-opacity-20 text-sakura px-2.5 py-0.5 rounded-full"><i class="fas fa-check-circle mr-1"></i>Hadir</span>
+            </div>
+            <p class="text-sm text-gray-300">Selamat ya Eka! Sangat terharu melihat perjuangan kalian berdua. Maaf belum bisa hadir langsung, tapi doa terbaik dari jauh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Footer -->
+    <footer class="py-16 px-6 relative overflow-hidden bg-darkpink border-t border-sakura border-opacity-25 text-center">
+      <div class="relative z-20 max-w-4xl mx-auto">
+        <h2 class="font-serif text-3xl font-bold text-white mb-4">Terima Kasih</h2>
+        <p class="text-gray-300 text-sm mb-8 leading-relaxed max-w-md mx-auto">Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+        <p class="text-gold tracking-[0.2em] uppercase text-xs mb-8">Kami Yang Berbahagia, Rizky & Eka</p>
+        <div class="w-12 h-[1px] bg-sakura mx-auto mb-8"></div>
+        <p class="text-xs text-gray-500">&copy; 2026. Made with ♥ for Rizky & Eka. Powered by <a href="https://bahagiakami.com" target="_blank" class="text-sakura hover:underline">bahagiakami.com</a></p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript Libraries -->
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- GLightbox -->
+  <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+
+  <script>
+    // ----------------------------------------------------
+    // Sakura Canvas Particles (40 total)
+    // ----------------------------------------------------
+    const canvas = document.getElementById('sakuraCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let particles = [];
+    const maxParticles = 40;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * -canvas.height;
+        this.size = Math.random() * 8 + 6;
+        this.speedX = Math.random() * 1.5 - 0.5;
+        this.speedY = Math.random() * 1.5 + 1;
+        this.angle = Math.random() * 360;
+        this.spin = Math.random() * 2 - 1;
+        this.opacity = Math.random() * 0.4 + 0.4;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.angle += this.spin;
+        if (this.y > canvas.height + 20 || this.x < -20 || this.x > canvas.width + 20) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.angle * Math.PI) / 180);
+        ctx.fillStyle = `rgba(255, 105, 180, ${this.opacity})`;
+        ctx.beginPath();
+        // A simple petal shape using quadratic curves
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-this.size, -this.size / 2, -this.size / 2, -this.size);
+        ctx.quadraticCurveTo(0, -this.size * 1.2, this.size / 2, -this.size);
+        ctx.quadraticCurveTo(this.size, -this.size / 2, 0, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function initParticles() {
+      for (let i = 0; i < maxParticles; i++) {
+        particles.push(new Particle());
+      }
+    }
+    initParticles();
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+
+    // ----------------------------------------------------
+    // Audio Player Toggle
+    // ----------------------------------------------------
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicIcon = document.getElementById('musicIcon');
+    let isPlaying = false;
+
+    function playAudio() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicIcon.className = "fas fa-compact-disc animate-spin";
+      }).catch(err => {
+        console.log("Audio play blocked by browser policies.");
+      });
+    }
+
+    function pauseAudio() {
+      bgMusic.pause();
+      isPlaying = false;
+      musicIcon.className = "fas fa-music";
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        pauseAudio();
+      } else {
+        playAudio();
+      }
+    });
+
+
+    // ----------------------------------------------------
+    // Open Invitation Interaction & Cinematic Opening
+    // ----------------------------------------------------
+    const btnOpen = document.getElementById('btnOpen');
+    const loadingScreen = document.getElementById('loading-screen');
+    const introContainer = document.getElementById('intro');
+    const mainContent = document.getElementById('mainContent');
+
+    // Typewriter helper
+    function typeWriter(element, text, speed, callback) {
+      let i = 0;
+      element.innerHTML = '';
+      function type() {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else if (callback) {
+          callback();
+        }
+      }
+      type();
+    }
+
+    // createPetals function to spawn falling petals
+    function createPetals() {
+      const container = document.getElementById('intro-petals-container');
+      const petalCount = 40;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        
+        // Randomize initial positions, sizes, animations
+        const size = Math.random() * 15 + 10; // between 10px and 25px
+        const left = Math.random() * 100; // 0% to 100% of viewport width
+        const duration = Math.random() * 5 + 5; // 5s to 10s fall time
+        const delay = Math.random() * 5; // up to 5s start delay
+        
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size}px`;
+        petal.style.left = `${left}vw`;
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `${delay}s`;
+        
+        // Randomize petal shape colors slightly
+        const colors = ['#FF69B4', '#FFB3C5', '#FFE6EB', '#FF85A2'];
+        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+        
+        container.appendChild(petal);
+      }
+    }
+
+    // startIntro function to control the 5-scene timeline
+    function startIntro() {
+      // 1. Show the intro container
+      introContainer.style.display = 'flex';
+
+      // 2. Hide loading screen and start background music
+      gsap.to(loadingScreen, {
+        opacity: 0,
+        duration: 1,
+        onComplete: () => {
+          loadingScreen.style.display = 'none';
+          musicToggle.classList.remove('hidden');
+          playAudio();
+        }
+      });
+
+      // 3. Initiate the petal falling animation
+      createPetals();
+
+      // Create a master timeline for the scenes
+      const tl = gsap.timeline();
+
+      // Scene 1 (0-4s)
+      tl.to('#scene-1', {
+        opacity: 1,
+        duration: 1,
+        pointerEvents: 'auto'
+      })
+      .to('#scene-1', {
+        opacity: 0,
+        duration: 1,
+        delay: 2,
+        pointerEvents: 'none'
+      });
+
+      // Scene 2 (4-8s)
+      tl.to('#scene-2', {
+        opacity: 1,
+        duration: 0.5,
+        pointerEvents: 'auto'
+      }, '+=0.2')
+      .to('#scene-2 .bloom-sakura', {
+        scale: 1,
+        opacity: 1,
+        duration: 1.5,
+        ease: 'back.out(1.7)',
+        onComplete: () => {
+          document.querySelector('#scene-2 .bloom-sakura').classList.add('sakura-glow-pulse');
+        }
+      }, '-=0.3')
+      .to('#scene-2', {
+        opacity: 0,
+        duration: 1,
+        delay: 1.5,
+        pointerEvents: 'none'
+      });
+
+      // Scene 3 (8-11s)
+      tl.to('#scene-3', {
+        opacity: 1,
+        duration: 1,
+        pointerEvents: 'auto'
+      }, '+=0.2')
+      .to('#scene-3', {
+        opacity: 0,
+        duration: 1,
+        delay: 1.8,
+        pointerEvents: 'none'
+      });
+
+      // Scene 4 (11-14s)
+      tl.to('#scene-4', {
+        opacity: 1,
+        duration: 0.5,
+        pointerEvents: 'auto',
+        onComplete: () => {
+          const nameEl = document.getElementById('typewriter-names');
+          typeWriter(nameEl, 'Rizky & Eka', 150);
+        }
+      }, '+=0.2')
+      .to('#scene-4', {
+        opacity: 0,
+        duration: 1,
+        delay: 2.2,
+        pointerEvents: 'none'
+      });
+
+      // Scene 5 (14-17s)
+      tl.to('#scene-5', {
+        opacity: 1,
+        duration: 1,
+        pointerEvents: 'auto'
+      }, '+=0.2')
+      .to('#scene-5', {
+        opacity: 0,
+        duration: 1,
+        delay: 1.8,
+        pointerEvents: 'none'
+      })
+      .to(introContainer, {
+        opacity: 0,
+        duration: 1.2,
+        onComplete: () => {
+          introContainer.style.display = 'none';
+        }
+      })
+      .to(mainContent, {
+        opacity: 1,
+        duration: 0.8
+      }, '-=0.8')
+      .from('header .glass', {
+        y: 50,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+      }, '-=0.4');
+    }
+
+    btnOpen.addEventListener('click', () => {
+      startIntro();
+    });
+
+
+    // ----------------------------------------------------
+    // Countdown Timer (To 2026-12-25)
+    // ----------------------------------------------------
+    const targetDate = new Date('2026-12-25T09:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference < 0) {
+        document.getElementById('days').innerText = '00';
+        document.getElementById('hours').innerText = '00';
+        document.getElementById('minutes').innerText = '00';
+        document.getElementById('seconds').innerText = '00';
+        return;
+      }
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      document.getElementById('days').innerText = String(days).padStart(2, '0');
+      document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+
+    // ----------------------------------------------------
+    // Clipboard Copy Utility
+    // ----------------------------------------------------
+    function copyToClipboard(elementId) {
+      const textToCopy = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        Swal.fire({
+          icon: 'success',
+          title: 'Berhasil Disalin!',
+          text: `Nomor rekening ${textToCopy} telah disalin ke papan klip.`,
+          background: '#1A0015',
+          color: '#ffffff',
+          confirmButtonColor: '#FF69B4',
+          customClass: {
+            popup: 'border border-sakura border-opacity-30 rounded-3xl'
+          }
+        });
+      }).catch(err => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Gagal Menyalin',
+          text: 'Silakan salin nomor secara manual.',
+          background: '#1A0015',
+          color: '#ffffff',
+          confirmButtonColor: '#FF69B4'
+        });
+      });
+    }
+
+
+    // ----------------------------------------------------
+    // GLightbox Setup
+    // ----------------------------------------------------
+    const lightbox = GLightbox({
+      selector: '.glightbox',
+      touchNavigation: true,
+      loop: true
+    });
+
+
+    // ----------------------------------------------------
+    // RSVP Form Submission & Wishes Adding
+    // ----------------------------------------------------
+    const rsvpForm = document.getElementById('rsvpForm');
+    const wishesContainer = document.getElementById('wishesContainer');
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('rsvpName').value.trim();
+      const email = document.getElementById('rsvpEmail').value.trim();
+      const status = document.getElementById('rsvpStatus').value;
+      const guests = document.getElementById('rsvpGuests').value;
+      const message = document.getElementById('rsvpMessage').value.trim();
+
+      if (!name || !email || !status || !message) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Oops...',
+          text: 'Harap isi semua kolom formulir!',
+          background: '#1A0015',
+          color: '#ffffff',
+          confirmButtonColor: '#FF69B4'
+        });
+        return;
+      }
+
+      // Add to wishes list dynamically
+      const newWish = document.createElement('div');
+      newWish.className = "border-b border-sakura border-opacity-20 pb-4 animate-pulse";
+      newWish.innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-gold">${escapeHtml(name)}</span>
+          <span class="text-[10px] bg-sakura bg-opacity-20 text-sakura px-2.5 py-0.5 rounded-full">
+            <i class="fas ${status === 'Hadir' ? 'fa-check-circle' : 'fa-times-circle'} mr-1"></i>${status}
+          </span>
+        </div>
+        <p class="text-sm text-gray-300">${escapeHtml(message)}</p>
+      `;
+
+      // Insert at the top of the wishes list
+      wishesContainer.insertBefore(newWish, wishesContainer.firstChild);
+
+      // Scroll to the newly added wish
+      wishesContainer.scrollTop = 0;
+
+      // Remove pulse class after animation
+      setTimeout(() => {
+        newWish.classList.remove('animate-pulse');
+      }, 2000);
+
+      // SweetAlert Success
+      Swal.fire({
+        icon: 'success',
+        title: 'Terima Kasih!',
+        text: 'Konfirmasi kehadiran Anda telah berhasil dikirim.',
+        background: '#1A0015',
+        color: '#ffffff',
+        confirmButtonColor: '#FF69B4',
+        customClass: {
+          popup: 'border border-sakura border-opacity-30 rounded-3xl'
+        }
+      });
+
+      // Reset Form
+      rsvpForm.reset();
+    });
+
+    // Helper function to escape HTML & prevent XSS
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+
+    // ----------------------------------------------------
+    // GSAP ScrollTrigger Animations
+    // ----------------------------------------------------
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Fade-in sections with scroll triggering
+    gsap.utils.toArray('section').forEach(section => {
+      gsap.from(section.querySelectorAll('.glass, h2, p, form, .grid > div'), {
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.15,
+        ease: 'power2.out'
+      });
+    });
+
+  </script>
+</body>
+</html>
